@@ -1,0 +1,38 @@
+name: Benchmark
+
+# TODO: Macrobenchmark requires a physical device — emulated runners are not supported.
+# This workflow is a placeholder. To run it:
+# 1. Set up a self-hosted runner with a connected ARM64 Android device (API 28+).
+# 2. Update `runs-on` to your runner label.
+# 3. Update the `connectedBenchmarkAndroidTest` target to your benchmark module.
+# Reference: https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview
+
+on:
+  schedule:
+    # Runs every Monday at 02:00 UTC
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest  # TODO: Replace with a self-hosted runner that has a physical device.
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # TODO: Uncomment once a physical device runner is available.
+      # - name: Run macrobenchmarks
+      #   run: ./gradlew :benchmark:connectedBenchmarkAndroidTest
+
+      - name: Placeholder step (remove when real runner is configured)
+        run: echo "Benchmark workflow placeholder — configure a physical device runner to enable."
